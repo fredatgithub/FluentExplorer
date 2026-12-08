@@ -26,7 +26,7 @@
                      VerticalContentAlignment="Center"
                      Margin="0,0,15,0"
                      ToolTip="Rechercher un client"
-                     TextChanged="txtRecherche_TextChanged"/>
+                     TextChanged="TxtRecherche_TextChanged"/>
 
       <StackPanel Orientation="Horizontal">
 

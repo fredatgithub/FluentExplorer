@@ -1,5 +1,4 @@
-﻿
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using FluentExplorer.Models;
@@ -54,7 +53,7 @@ namespace FluentExplorer
       dgClients.ItemsSource = clients;
     }
 
-    private void txtRecherche_TextChanged(object sender, TextChangedEventArgs e)
+    private void TxtRecherche_TextChanged(object sender, TextChangedEventArgs e)
     {
       string recherche = txtRecherche.Text.ToLower();
 
