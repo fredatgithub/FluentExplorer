@@ -18,8 +18,7 @@ namespace FluentExplorer
       MainContent.Content = new AccueilView();
     }
 
-    private void Clients_Click(
-        object sender, RoutedEventArgs e)
+    private void Clients_Click(object sender, RoutedEventArgs e)
     {
       MainContent.Content = new ClientsView();
     }
