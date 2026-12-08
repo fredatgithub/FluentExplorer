@@ -1,24 +1,47 @@
-﻿using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace FluentExplorer
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+  public partial class MainWindow: Window
+  {
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
+      InitializeComponent();
+
+      // Page affichée au démarrage
+      MainContent.Content = new AccueilView();
     }
+
+    private void Accueil_Click(object sender, RoutedEventArgs e)
+    {
+      MainContent.Content = new AccueilView();
+    }
+
+    private void Clients_Click(
+        object sender, RoutedEventArgs e)
+    {
+      MainContent.Content = new ClientsView();
+    }
+
+    private void Produits_Click(object sender, RoutedEventArgs e)
+    {
+      MainContent.Content = new TextBlock
+      {
+        Text = "Page Produits",
+        FontSize = 28,
+        Margin = new Thickness(30)
+      };
+    }
+
+    private void Parametres_Click(object sender, RoutedEventArgs e)
+    {
+      MainContent.Content = new TextBlock
+      {
+        Text = "Page Paramètres",
+        FontSize = 28,
+        Margin = new Thickness(30)
+      };
+    }
+  }
 }
