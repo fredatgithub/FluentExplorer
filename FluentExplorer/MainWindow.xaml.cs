@@ -1,9 +1,10 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using FluentWindow = Wpf.Ui.Controls.FluentWindow;
 
 namespace FluentExplorer
 {
-  public partial class MainWindow: Window
+  public partial class MainWindow: FluentWindow
   {
     public MainWindow()
     {

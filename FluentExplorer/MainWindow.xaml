@@ -1,6 +1,7 @@
-﻿<Window x:Class="FluentExplorer.MainWindow"
+﻿<ui:FluentWindow x:Class="FluentExplorer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Title="FluentExplorer"
         Height="700"
         Width="1100"
@@ -40,6 +41,11 @@
             HorizontalContentAlignment="Left"
             Margin="0,3"
             Click="Accueil_Click"/>
+
+          <ui:SymbolIcon
+    Symbol="Home24"
+    Width="24"
+    Height="24" />
 
           <Button Content="♙   Clients"
             Height="42"
@@ -96,4 +102,4 @@
 
   </Grid>
 
-</Window>
+</ui:FluentWindow>
