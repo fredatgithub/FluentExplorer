@@ -1,6 +1,5 @@
 ﻿
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using FluentExplorer.Models;
@@ -10,6 +9,7 @@ namespace FluentExplorer
   public partial class ClientsView: UserControl
   {
     private ObservableCollection<Client> clients;
+    private int prochainId = 5;
 
     public ClientsView()
     {
@@ -67,22 +67,68 @@ namespace FluentExplorer
       ).ToList();
     }
 
-    private void Ajouter_Click(
-        object sender, RoutedEventArgs e)
+    private void Ajouter_Click(object sender, RoutedEventArgs e)
     {
-      MessageBox.Show("Fonction Ajouter à développer.");
+      var dialogue = new ClientDialog
+      {
+        Owner = Window.GetWindow(this)
+      };
+
+      if (dialogue.ShowDialog() == true)
+      {
+        dialogue.Client.Id = prochainId++;
+
+        clients.Add(dialogue.Client);
+
+        txtRecherche.Clear();
+        dgClients.ItemsSource = clients;
+      }
     }
 
-    private void Modifier_Click(
-        object sender, RoutedEventArgs e)
+    private void Modifier_Click(object sender, RoutedEventArgs e)
     {
-      MessageBox.Show("Fonction Modifier à développer.");
+      if (dgClients.SelectedItem is not Client client)
+      {
+        MessageBox.Show("Sélectionne un client.");
+        return;
+      }
+
+      var dialogue = new ClientDialog(client)
+      {
+        Owner = Window.GetWindow(this)
+      };
+
+      if (dialogue.ShowDialog() == true)
+      {
+        client.Nom = dialogue.Client.Nom;
+        client.Prenom = dialogue.Client.Prenom;
+        client.Email = dialogue.Client.Email;
+        client.Ville = dialogue.Client.Ville;
+
+        // Actualisation du tableau
+        dgClients.Items.Refresh();
+      }
     }
 
-    private void Supprimer_Click(
-        object sender, RoutedEventArgs e)
+    private void Supprimer_Click(object sender, RoutedEventArgs e)
     {
-      MessageBox.Show("Fonction Supprimer à développer.");
+      if (dgClients.SelectedItem is not Client client)
+      {
+        MessageBox.Show("Sélectionne un client.");
+        return;
+      }
+
+      var resultat = MessageBox.Show(
+          $"Supprimer le client {client.Nom} {client.Prenom} ?",
+          "Confirmation",
+          MessageBoxButton.YesNo,
+          MessageBoxImage.Question);
+
+      if (resultat == MessageBoxResult.Yes)
+      {
+        clients.Remove(client);
+        dgClients.ItemsSource = clients;
+      }
     }
   }
 }

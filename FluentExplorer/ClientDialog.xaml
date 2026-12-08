@@ -1,0 +1,68 @@
+﻿<Window x:Class="FluentExplorer.ClientDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fiche client"
+        Height="430"
+        Width="450"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+  <Grid Margin="25">
+
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock x:Name="txtTitre"
+                   Text="Nouveau client"
+                   FontSize="24"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+
+    <StackPanel Grid.Row="1">
+
+      <TextBlock Text="Nom"/>
+      <TextBox x:Name="txtNom"
+                     Height="35"
+                     Margin="0,5,0,12"/>
+
+      <TextBlock Text="Prénom"/>
+      <TextBox x:Name="txtPrenom"
+                     Height="35"
+                     Margin="0,5,0,12"/>
+
+      <TextBlock Text="Email"/>
+      <TextBox x:Name="txtEmail"
+                     Height="35"
+                     Margin="0,5,0,12"/>
+
+      <TextBlock Text="Ville"/>
+      <TextBox x:Name="txtVille"
+                     Height="35"
+                     Margin="0,5,0,12"/>
+
+    </StackPanel>
+
+    <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+
+      <Button Content="Annuler"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    IsCancel="True"/>
+
+      <Button Content="Enregistrer"
+                    Width="120"
+                    Height="35"
+                    IsDefault="True"
+                    Click="Enregistrer_Click"/>
+
+    </StackPanel>
+
+  </Grid>
+
+</Window>
