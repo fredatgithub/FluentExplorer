@@ -34,8 +34,7 @@ namespace FluentExplorer
       }
     }
 
-    private void Enregistrer_Click(
-        object sender, RoutedEventArgs e)
+    private void Enregistrer_Click(object sender, RoutedEventArgs e)
     {
       if (string.IsNullOrWhiteSpace(txtNom.Text) ||
           string.IsNullOrWhiteSpace(txtPrenom.Text))

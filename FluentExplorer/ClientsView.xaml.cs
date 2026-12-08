@@ -54,8 +54,7 @@ namespace FluentExplorer
       dgClients.ItemsSource = clients;
     }
 
-    private void txtRecherche_TextChanged(
-        object sender, TextChangedEventArgs e)
+    private void txtRecherche_TextChanged(object sender, TextChangedEventArgs e)
     {
       string recherche = txtRecherche.Text.ToLower();
 
