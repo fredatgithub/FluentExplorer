@@ -2,6 +2,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using FluentExplorer.Models;
+using Wpf.Ui;
+using Wpf.Ui.Extensions;
 
 namespace FluentExplorer
 {
@@ -9,11 +11,13 @@ namespace FluentExplorer
   {
     private ObservableCollection<Client> clients;
     private int prochainId = 5;
+    private readonly ISnackbarService _snackbarService;
 
-    public ClientsView()
+    public ClientsView(ISnackbarService snackbarService)
     {
       InitializeComponent();
 
+      _snackbarService = snackbarService;
       clients = new ObservableCollection<Client>
             {
                 new Client
@@ -80,6 +84,9 @@ namespace FluentExplorer
 
         txtRecherche.Clear();
         dgClients.ItemsSource = clients;
+
+        // Notification Fluent
+        _snackbarService.Show("Client ajouté", $"{dialogue.Client.Prenom} {dialogue.Client.Nom} a été ajouté avec succès !");
       }
     }
 
