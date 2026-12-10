@@ -67,11 +67,15 @@ namespace FluentExplorer
     {
       if (lvProduits.SelectedItem is Produit produit)
       {
-        MessageBox.Show(
-            $"Produit : {produit.Nom}\n" +
-            $"Catégorie : {produit.Categorie}\n" +
-            $"Prix : {produit.Prix:N2} €",
-            "Détail du produit");
+        txtDetailNom.Text = $"Nom : {produit.Nom}";
+        txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
+        txtDetailPrix.Text = $"Prix : {produit.Prix:N2} €";
+      }
+      else
+      {
+        txtDetailNom.Text = "Sélectionnez un produit";
+        txtDetailCategorie.Text = "";
+        txtDetailPrix.Text = "";
       }
     }
   }
