@@ -70,6 +70,26 @@
           SelectionMode="Single"
           SelectionChanged="LvProduits_SelectionChanged"
           HorizontalContentAlignment="Stretch">
+      
+      <ListView.ItemContainerStyle>
+        <Style TargetType="ListViewItem">
+          <Setter Property="Padding" Value="8"/>
+          <Setter Property="Margin" Value="0,3"/>
+          <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+          <Setter Property="Background" Value="Transparent"/>
+
+          <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Background" Value="#E8F0FE"/>
+            </Trigger>
+
+            <Trigger Property="IsSelected" Value="True">
+              <Setter Property="Background" Value="#D6E4FF"/>
+              <Setter Property="Foreground" Value="#1A3A6E"/>
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </ListView.ItemContainerStyle>
 
       <ListView.ItemTemplate>
         <DataTemplate>
@@ -79,17 +99,26 @@
               <ColumnDefinition Width="120"/>
             </Grid.ColumnDefinitions>
 
-            <StackPanel>
-              <TextBlock Text="{Binding Nom}"
-                           FontSize="16"
-                           FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal"
+            VerticalAlignment="Center">
 
-              <TextBlock Text="{Binding Categorie}"
-                           FontSize="12"
-                           Foreground="Gray"
-                           Margin="0,4,0,0"/>
+              <ui:SymbolIcon Symbol="Box24"
+                   Width="32"
+                   Height="32"
+                   Margin="0,0,12,0"/>
+
+              <StackPanel>
+                <TextBlock Text="{Binding Nom}"
+                   FontSize="16"
+                   FontWeight="SemiBold"/>
+
+                <TextBlock Text="{Binding Categorie}"
+                   FontSize="12"
+                   Foreground="Gray"
+                   Margin="0,4,0,0"/>
+              </StackPanel>
+
             </StackPanel>
-
             <TextBlock Grid.Column="1"
                        Text="{Binding Prix, StringFormat={}{0:N2} €}"
                        FontSize="15"
