@@ -31,7 +31,8 @@
           Background="LightYellow"
           BorderBrush="Black"
           BorderThickness="2"
-          SelectionMode="Single">
+          SelectionMode="Single"
+              SelectionChanged="LvProduits_SelectionChanged">
 
       <ListView.View>
         <GridView>
@@ -55,7 +56,7 @@
         </GridView>
       </ListView.View>
 
-      
+
 
     </ListView>
 
