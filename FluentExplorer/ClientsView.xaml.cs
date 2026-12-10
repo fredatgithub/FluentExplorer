@@ -83,6 +83,7 @@ namespace FluentExplorer
         clients.Add(dialogue.Client);
 
         txtRecherche.Clear();
+        
         dgClients.ItemsSource = clients;
 
         // Notification Fluent

@@ -100,8 +100,8 @@ namespace FluentExplorer
 
         lvProduits.ItemsSource = _produits;
 
-        txtRecherche.Text = "";
-
+        txtRecherche.Text = string.Empty;
+        txtAucunProduit.Visibility = Visibility.Collapsed;
         lvProduits.Items.Refresh();
         _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté avec succès !");
       }
