@@ -65,11 +65,11 @@
     <!-- La ListView sera ajoutée ici -->
     <ListView x:Name="lvProduits"
           Grid.Row="2"
-          Background="LightYellow"
-          BorderBrush="Black"
-          BorderThickness="2"
+          Background="Transparent"
+          BorderThickness="0"
           SelectionMode="Single"
-              SelectionChanged="LvProduits_SelectionChanged">
+          SelectionChanged="LvProduits_SelectionChanged"
+          HorizontalContentAlignment="Stretch">
 
       <ListView.ItemTemplate>
         <DataTemplate>
