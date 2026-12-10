@@ -136,8 +136,16 @@ namespace FluentExplorer
 
       if (resultat == MessageBoxResult.Yes)
       {
+        // Mémoriser le nom avant la suppression
+        string nomClient = $"{client.Prenom} {client.Nom}";
+
         clients.Remove(client);
         dgClients.ItemsSource = clients;
+
+        // Notification Fluent
+        _snackbarService.Show(
+            "Client supprimé",
+            $"{nomClient} a été supprimé avec succès !");
       }
     }
   }
