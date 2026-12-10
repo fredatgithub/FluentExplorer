@@ -51,7 +51,7 @@ namespace FluentExplorer
             ];
 
       lvProduits.ItemsSource = _produits;
-      txtNombreProduits.Text = $"{_produits.Count} produits";
+      txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
       _snackbarService = snackbarService;
     }
 
@@ -67,7 +67,7 @@ namespace FluentExplorer
 
       lvProduits.ItemsSource = produitsFiltres;
       txtAucunProduit.Visibility = produitsFiltres.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-      txtNombreProduits.Text = $"{produitsFiltres.Count} produit(s)";
+      txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
     }
 
     private void LvProduits_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -169,13 +169,31 @@ namespace FluentExplorer
             : Visibility.Collapsed;
 
         txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
-        //txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
         txtDetailNom.Text = "Sélectionnez un produit";
         txtDetailCategorie.Text = string.Empty;
         txtDetailPrix.Text = string.Empty;
         _snackbarService.Show("Produit supprimé", $"{produit.Nom} a été supprimé avec succès !");
 
       }
+    }
+
+    private void ActualiserListeProduits()
+    {
+      string recherche = txtRecherche.Text.Trim();
+
+      var produitsFiltres = _produits
+          .Where(p =>
+              p.Nom.Contains(recherche, StringComparison.OrdinalIgnoreCase) ||
+              p.Categorie.Contains(recherche, StringComparison.OrdinalIgnoreCase))
+          .ToList();
+
+      lvProduits.ItemsSource = produitsFiltres;
+
+      txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
+
+      txtAucunProduit.Visibility = produitsFiltres.Count == 0
+          ? Visibility.Visible
+          : Visibility.Collapsed;
     }
   }
 }
