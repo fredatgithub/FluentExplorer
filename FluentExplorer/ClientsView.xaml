@@ -12,10 +12,10 @@
     </Grid.RowDefinitions>
 
     <!-- TITRE -->
-    <TextBlock Text="Gestion des clients"
-                   FontSize="28"
-                   FontWeight="SemiBold"
-                   Margin="0,0,0,20"/>
+    <ui:TextBlock Text="Gestion des clients"
+              FontSize="28"
+              FontWeight="SemiBold"
+              Margin="0,0,0,20"/>
 
     <!-- BARRE D'OUTILS -->
     <DockPanel Grid.Row="1"
@@ -78,7 +78,15 @@
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   SelectionMode="Single"
-                  CanUserAddRows="False">
+                  CanUserAddRows="False"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  RowHeight="42"
+                  ColumnHeaderHeight="45"
+                  GridLinesVisibility="Horizontal"
+                  AlternationCount="2"
+                  AlternatingRowBackground="#F3F4F6"
+                  RowBackground="White">
 
       <DataGrid.Columns>
 

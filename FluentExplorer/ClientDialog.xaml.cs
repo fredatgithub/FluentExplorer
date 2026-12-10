@@ -3,7 +3,7 @@ using FluentExplorer.Models;
 
 namespace FluentExplorer
 {
-  public partial class ClientDialog: Window
+  public partial class ClientDialog: Wpf.Ui.Controls.FluentWindow
   {
     public Client Client { get; private set; }
 
