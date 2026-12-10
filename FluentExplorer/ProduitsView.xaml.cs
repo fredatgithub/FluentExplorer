@@ -73,5 +73,10 @@ namespace FluentExplorer
         txtDetailPrix.Text = "";
       }
     }
+
+    private void Ajouter_Click(object sender, RoutedEventArgs e)
+    {
+      MessageBox.Show("Le bouton Ajouter fonctionne !", "Gestion des produits");
+    }
   }
 }
