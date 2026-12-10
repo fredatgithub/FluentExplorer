@@ -124,6 +124,7 @@ namespace FluentExplorer
         txtDetailNom.Text = $"Nom : {produit.Nom}";
         txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
         txtDetailPrix.Text = $"Prix : {produit.Prix:N2} €";
+        _snackbarService.Show("Produit modifié", $"{produit.Nom} a été modifié avec succès !");
       }
     }
 
@@ -151,8 +152,10 @@ namespace FluentExplorer
         _produits.Remove(produit);
 
         txtDetailNom.Text = "Sélectionnez un produit";
-        txtDetailCategorie.Text = "";
-        txtDetailPrix.Text = "";
+        txtDetailCategorie.Text = string.Empty;
+        txtDetailPrix.Text = string.Empty;
+        _snackbarService.Show("Produit supprimé", $"{produit.Nom} a été supprimé avec succès !");
+
       }
     }
   }

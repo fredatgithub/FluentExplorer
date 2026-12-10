@@ -71,27 +71,34 @@
           SelectionMode="Single"
               SelectionChanged="LvProduits_SelectionChanged">
 
-      <ListView.View>
-        <GridView>
-          <GridViewColumn Header="Produit"
-                            Width="250"
-                            DisplayMemberBinding="{Binding Nom}"/>
+      <ListView.ItemTemplate>
+        <DataTemplate>
+          <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
 
-          <GridViewColumn Header="Catégorie"
-                            Width="150"
-                            DisplayMemberBinding="{Binding Categorie}"/>
+            <StackPanel>
+              <TextBlock Text="{Binding Nom}"
+                           FontSize="16"
+                           FontWeight="SemiBold"/>
 
-          <GridViewColumn Header="Prix"
-                Width="120">
-            <GridViewColumn.CellTemplate>
-              <DataTemplate>
-                <TextBlock Text="{Binding Prix, StringFormat={}{0:N2} €}"
-                       HorizontalAlignment="Right"/>
-              </DataTemplate>
-            </GridViewColumn.CellTemplate>
-          </GridViewColumn>
-        </GridView>
-      </ListView.View>
+              <TextBlock Text="{Binding Categorie}"
+                           FontSize="12"
+                           Foreground="Gray"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <TextBlock Grid.Column="1"
+                       Text="{Binding Prix, StringFormat={}{0:N2} €}"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"/>
+          </Grid>
+        </DataTemplate>
+      </ListView.ItemTemplate>
 
     </ListView>
     <Border Grid.Row="3"
