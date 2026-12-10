@@ -2,17 +2,20 @@
 using System.Windows;
 using System.Windows.Controls;
 using FluentExplorer.Models;
+using Wpf.Ui;
+using Wpf.Ui.Extensions;
 
 namespace FluentExplorer
 {
   public partial class ProduitsView: UserControl
   {
-    private ObservableCollection<Produit> _produits;
+    private readonly ObservableCollection<Produit> _produits;
+    private readonly ISnackbarService _snackbarService;
 
-    public ProduitsView()
+    public ProduitsView(SnackbarService snackbarService)
     {
       InitializeComponent();
-
+      _snackbarService = snackbarService;
       _produits =
             [
                 new() {
@@ -48,6 +51,7 @@ namespace FluentExplorer
             ];
 
       lvProduits.ItemsSource = _produits;
+      _snackbarService = snackbarService;
     }
 
     private void TxtRecherche_TextChanged(object sender, TextChangedEventArgs e)
@@ -76,7 +80,7 @@ namespace FluentExplorer
 
     private void Ajouter_Click(object sender, RoutedEventArgs e)
     {
-      ProduitDialog dialogue = new ProduitDialog
+      ProduitDialog dialogue = new()
       {
         Owner = Window.GetWindow(this)
       };
@@ -90,6 +94,7 @@ namespace FluentExplorer
         txtRecherche.Text = "";
 
         lvProduits.Items.Refresh();
+        _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté avec succès !");
       }
     }
 
@@ -97,7 +102,7 @@ namespace FluentExplorer
     {
       if (lvProduits.SelectedItem is not Produit produit)
       {
-        System.Windows.MessageBox.Show(
+        MessageBox.Show(
             "Veuillez sélectionner un produit à modifier.",
             "Modification",
             MessageBoxButton.OK,
@@ -126,7 +131,7 @@ namespace FluentExplorer
     {
       if (lvProduits.SelectedItem is not Produit produit)
       {
-        System.Windows.MessageBox.Show(
+        MessageBox.Show(
             "Veuillez sélectionner un produit à supprimer.",
             "Suppression",
             MessageBoxButton.OK,
@@ -135,7 +140,7 @@ namespace FluentExplorer
         return;
       }
 
-      MessageBoxResult resultat = System.Windows.MessageBox.Show(
+      MessageBoxResult resultat = MessageBox.Show(
           $"Voulez-vous vraiment supprimer le produit '{produit.Nom}' ?",
           "Confirmation de suppression",
           MessageBoxButton.YesNo,

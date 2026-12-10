@@ -34,7 +34,7 @@ namespace FluentExplorer
 
     private void Produits_Click(object sender, RoutedEventArgs e)
     {
-      MainContent.Content = new ProduitsView();
+      MainContent.Content = new ProduitsView(_snackbarService);
     }
 
     private void Parametres_Click(object sender, RoutedEventArgs e)
