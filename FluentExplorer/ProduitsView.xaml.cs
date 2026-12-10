@@ -92,5 +92,63 @@ namespace FluentExplorer
         lvProduits.Items.Refresh();
       }
     }
+
+    private void Modifier_Click(object sender, RoutedEventArgs e)
+    {
+      if (lvProduits.SelectedItem is not Produit produit)
+      {
+        System.Windows.MessageBox.Show(
+            "Veuillez sélectionner un produit à modifier.",
+            "Modification",
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+
+        return;
+      }
+
+      ProduitDialog dialogue = new ProduitDialog(produit)
+      {
+        Owner = Window.GetWindow(this)
+      };
+
+      if (dialogue.ShowDialog() == true)
+      {
+        lvProduits.Items.Refresh();
+
+        // Actualiser également les détails
+        txtDetailNom.Text = $"Nom : {produit.Nom}";
+        txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
+        txtDetailPrix.Text = $"Prix : {produit.Prix:N2} €";
+      }
+    }
+
+    private void Supprimer_Click(object sender, RoutedEventArgs e)
+    {
+      if (lvProduits.SelectedItem is not Produit produit)
+      {
+        System.Windows.MessageBox.Show(
+            "Veuillez sélectionner un produit à supprimer.",
+            "Suppression",
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+
+        return;
+      }
+
+      MessageBoxResult resultat = System.Windows.MessageBox.Show(
+          $"Voulez-vous vraiment supprimer le produit '{produit.Nom}' ?",
+          "Confirmation de suppression",
+          MessageBoxButton.YesNo,
+          MessageBoxImage.Warning);
+
+      if (resultat == MessageBoxResult.Yes)
+      {
+        _produits.Remove(produit);
+
+        txtDetailNom.Text = "Sélectionnez un produit";
+        txtDetailCategorie.Text = "";
+        txtDetailPrix.Text = "";
+      }
+    }
   }
 }

@@ -38,6 +38,28 @@
         </ui:Button.Icon>
       </ui:Button>
 
+      <ui:Button Content="Modifier"
+           Appearance="Secondary"
+           Width="120"
+           Height="36"
+           Margin="10,0,0,0"
+           Click="Modifier_Click">
+        <ui:Button.Icon>
+          <ui:SymbolIcon Symbol="Edit24"/>
+        </ui:Button.Icon>
+      </ui:Button>
+
+      <ui:Button Content="Supprimer"
+           Appearance="Danger"
+           Width="120"
+           Height="36"
+           Margin="10,0,0,0"
+           Click="Supprimer_Click">
+        <ui:Button.Icon>
+          <ui:SymbolIcon Symbol="Delete24"/>
+        </ui:Button.Icon>
+      </ui:Button>
+
     </StackPanel>
 
     <!-- La ListView sera ajoutée ici -->

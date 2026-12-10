@@ -15,6 +15,17 @@ namespace FluentExplorer
       Produit = new Produit();
     }
 
+    public ProduitDialog(Produit produit)
+    {
+      InitializeComponent();
+
+      Produit = produit;
+
+      txtNom.Text = produit.Nom;
+      txtCategorie.Text = produit.Categorie;
+      txtPrix.Text = produit.Prix.ToString();
+    }
+
     private void Enregistrer_Click(object sender, RoutedEventArgs e)
     {
       if (string.IsNullOrWhiteSpace(txtNom.Text))
