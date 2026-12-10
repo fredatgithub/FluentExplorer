@@ -25,6 +25,36 @@
                     Icon="{ui:SymbolIcon Search24}"/>
 
     <!-- La ListView sera ajoutée ici -->
+    <ListView x:Name="lvProduits"
+          Grid.Row="2"
+          Background="LightYellow"
+          BorderBrush="Red"
+          BorderThickness="2"
+          SelectionMode="Single">
+
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="Produit"
+                            Width="250"
+                            DisplayMemberBinding="{Binding Nom}"/>
+
+          <GridViewColumn Header="Catégorie"
+                            Width="150"
+                            DisplayMemberBinding="{Binding Categorie}"/>
+
+          <GridViewColumn Header="Prix"
+                            Width="100"
+                            DisplayMemberBinding="{Binding Prix}"/>
+        </GridView>
+      </ListView.View>
+
+      <ListViewItem>
+        <ListViewItem.Content>
+          <TextBlock Text="Ordinateur portable"/>
+        </ListViewItem.Content>
+      </ListViewItem>
+
+    </ListView>
 
   </Grid>
 </UserControl>

@@ -27,19 +27,14 @@ namespace FluentExplorer
       MainContent.Content = new AccueilView();
     }
 
-    private void Clients_Click(object sender, RoutedEventArgs e)
+    private void Clients_Click(object sender, RoutedEventArgs e)  
     {
       MainContent.Content = new ClientsView(_snackbarService);
     }
 
     private void Produits_Click(object sender, RoutedEventArgs e)
     {
-      MainContent.Content = new TextBlock
-      {
-        Text = "Page Produits",
-        FontSize = 28,
-        Margin = new Thickness(30)
-      };
+      MainContent.Content = new ProduitsView();
     }
 
     private void Parametres_Click(object sender, RoutedEventArgs e)
