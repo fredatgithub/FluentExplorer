@@ -156,7 +156,20 @@ namespace FluentExplorer
       if (resultat == MessageBoxResult.Yes)
       {
         _produits.Remove(produit);
-        txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
+        var produitsFiltres = _produits
+    .Where(p =>
+        p.Nom.Contains(txtRecherche.Text.Trim(), StringComparison.OrdinalIgnoreCase) ||
+        p.Categorie.Contains(txtRecherche.Text.Trim(), StringComparison.OrdinalIgnoreCase))
+    .ToList();
+
+        lvProduits.ItemsSource = produitsFiltres;
+
+        txtAucunProduit.Visibility = produitsFiltres.Count == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
+        //txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
         txtDetailNom.Text = "Sélectionnez un produit";
         txtDetailCategorie.Text = string.Empty;
         txtDetailPrix.Text = string.Empty;
