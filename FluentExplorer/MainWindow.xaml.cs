@@ -16,9 +16,7 @@ namespace FluentExplorer
       _snackbarService.SetSnackbarPresenter(SnackbarHost);
       Loaded += (_, _) =>
       {
-        _snackbarService.Show(
-            "Test Snackbar",
-            "Les notifications Fluent fonctionnent !");
+        _snackbarService.Show("Test Snackbar", "Les notifications Fluent fonctionnent !");
       };
       // Page affichée au démarrage
       MainContent.Content = new AccueilView();
