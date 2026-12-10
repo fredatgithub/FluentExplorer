@@ -76,7 +76,21 @@ namespace FluentExplorer
 
     private void Ajouter_Click(object sender, RoutedEventArgs e)
     {
-      MessageBox.Show("Le bouton Ajouter fonctionne !", "Gestion des produits");
+      ProduitDialog dialogue = new ProduitDialog
+      {
+        Owner = Window.GetWindow(this)
+      };
+
+      if (dialogue.ShowDialog() == true)
+      {
+        _produits.Add(dialogue.Produit);
+
+        lvProduits.ItemsSource = _produits;
+
+        txtRecherche.Text = "";
+
+        lvProduits.Items.Refresh();
+      }
     }
   }
 }

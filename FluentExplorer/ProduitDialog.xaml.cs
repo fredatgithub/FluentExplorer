@@ -1,22 +1,45 @@
 ﻿using System.Windows;
+using Wpf.Ui.Controls;
+using FluentExplorer.Models;
 
 namespace FluentExplorer
 {
-  /// <summary>
-  /// Logique d'interaction pour ProduitDialog.xaml
-  /// </summary>
-  public partial class ProduitDialog: Wpf.Ui.Controls.FluentWindow
+  public partial class ProduitDialog: FluentWindow
   {
+    public Produit Produit { get; private set; }
+
     public ProduitDialog()
     {
       InitializeComponent();
+
+      Produit = new Produit();
     }
 
     private void Enregistrer_Click(object sender, RoutedEventArgs e)
     {
-      MessageBox.Show(
-          "Le bouton Enregistrer fonctionne !",
-          "Produit");
+      if (string.IsNullOrWhiteSpace(txtNom.Text))
+      {
+        System.Windows.MessageBox.Show("Le nom du produit est obligatoire.");
+        return;
+      }
+
+      if (string.IsNullOrWhiteSpace(txtCategorie.Text))
+      {
+        System.Windows.MessageBox.Show("La catégorie est obligatoire.");
+        return;
+      }
+
+      if (!decimal.TryParse(txtPrix.Text, out decimal prix) || prix < 0)
+      {
+        System.Windows.MessageBox.Show("Veuillez saisir un prix valide.");
+        return;
+      }
+
+      Produit.Nom = txtNom.Text.Trim();
+      Produit.Categorie = txtCategorie.Text.Trim();
+      Produit.Prix = prix;
+
+      DialogResult = true;
     }
   }
 }
