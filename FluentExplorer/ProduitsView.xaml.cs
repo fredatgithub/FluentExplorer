@@ -51,6 +51,7 @@ namespace FluentExplorer
             ];
 
       lvProduits.ItemsSource = _produits;
+      txtNombreProduits.Text = $"{_produits.Count} produits";
       _snackbarService = snackbarService;
     }
 
@@ -58,8 +59,15 @@ namespace FluentExplorer
     {
       string recherche = txtRecherche.Text.Trim();
 
-      lvProduits.ItemsSource = _produits
-          .Where(p => p.Nom.Contains(recherche, StringComparison.OrdinalIgnoreCase) || p.Categorie.Contains(recherche, StringComparison.OrdinalIgnoreCase));
+      var produitsFiltres = _produits
+          .Where(p =>
+              p.Nom.Contains(recherche, StringComparison.OrdinalIgnoreCase) ||
+              p.Categorie.Contains(recherche, StringComparison.OrdinalIgnoreCase))
+          .ToList();
+
+      lvProduits.ItemsSource = produitsFiltres;
+
+      txtNombreProduits.Text = $"{produitsFiltres.Count} produit(s)";
     }
 
     private void LvProduits_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -132,20 +140,12 @@ namespace FluentExplorer
     {
       if (lvProduits.SelectedItem is not Produit produit)
       {
-        MessageBox.Show(
-            "Veuillez sélectionner un produit à supprimer.",
-            "Suppression",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
+        MessageBox.Show("Veuillez sélectionner un produit à supprimer.", "Suppression", MessageBoxButton.OK, MessageBoxImage.Information);
 
         return;
       }
 
-      MessageBoxResult resultat = MessageBox.Show(
-          $"Voulez-vous vraiment supprimer le produit '{produit.Nom}' ?",
-          "Confirmation de suppression",
-          MessageBoxButton.YesNo,
-          MessageBoxImage.Warning);
+      MessageBoxResult resultat = MessageBox.Show($"Voulez-vous vraiment supprimer le produit '{produit.Nom}' ?", "Confirmation de suppression", MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
       if (resultat == MessageBoxResult.Yes)
       {
