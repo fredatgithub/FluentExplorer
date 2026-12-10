@@ -112,6 +112,11 @@ namespace FluentExplorer
 
         // Actualisation du tableau
         dgClients.Items.Refresh();
+
+        // Notification Fluent
+        _snackbarService.Show(
+            "Client modifié",
+            $"{client.Prenom} {client.Nom} a été modifié avec succès !");
       }
     }
 
