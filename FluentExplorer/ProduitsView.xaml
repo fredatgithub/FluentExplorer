@@ -22,7 +22,8 @@
                     HorizontalAlignment="Left"
                     Margin="0,0,0,20"
                     PlaceholderText="Rechercher un produit..."
-                    Icon="{ui:SymbolIcon Search24}"/>
+                    Icon="{ui:SymbolIcon Search24}"
+                    TextChanged="TxtRecherche_TextChanged"/>
 
     <!-- La ListView sera ajoutée ici -->
     <ListView x:Name="lvProduits"
@@ -43,8 +44,14 @@
                             DisplayMemberBinding="{Binding Categorie}"/>
 
           <GridViewColumn Header="Prix"
-                            Width="100"
-                            DisplayMemberBinding="{Binding Prix}"/>
+                Width="120">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Prix, StringFormat={}{0:N2} €}"
+                       HorizontalAlignment="Right"/>
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
         </GridView>
       </ListView.View>
 

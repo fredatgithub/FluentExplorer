@@ -1,6 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Controls;
 using FluentExplorer.Models;
+using System;
+using System.Linq;
 
 namespace FluentExplorer
 {
@@ -52,6 +54,20 @@ namespace FluentExplorer
             };
 
       lvProduits.ItemsSource = _produits;
+    }
+
+    private void TxtRecherche_TextChanged(
+    object sender,
+    TextChangedEventArgs e)
+    {
+      string recherche = txtRecherche.Text.Trim();
+
+      lvProduits.ItemsSource = _produits
+          .Where(p =>
+              p.Nom.Contains(recherche,
+                  StringComparison.OrdinalIgnoreCase) ||
+              p.Categorie.Contains(recherche,
+                  StringComparison.OrdinalIgnoreCase));
     }
   }
 }
