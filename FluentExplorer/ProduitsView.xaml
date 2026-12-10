@@ -7,16 +7,23 @@
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
 
-    <ui:TextBlock Text="Gestion des produits"
+    <ui:TextBlock Text="Gestion des produits" Grid.Row="0"
                       FontSize="26"
                       FontWeight="SemiBold"
                       Margin="0,0,0,20"/>
 
-    <StackPanel Grid.Row="1"
+    <ui:TextBlock x:Name="txtNombreProduits" Grid.Row="1"
+        Text="5 produits"
+        FontSize="13"
+        Foreground="Gray"
+        Margin="0,0,0,12"/>
+
+    <StackPanel Grid.Row="2"
             Orientation="Horizontal"
             Margin="0,0,0,20">
 
@@ -64,7 +71,7 @@
 
     <!-- La ListView sera ajoutée ici -->
     <ListView x:Name="lvProduits"
-          Grid.Row="2"
+          Grid.Row="3"
           Background="Transparent"
           BorderThickness="0"
           SelectionMode="Single"
@@ -130,7 +137,7 @@
       </ListView.ItemTemplate>
 
     </ListView>
-    <Border Grid.Row="3"
+    <Border Grid.Row="4"
         Margin="0,20,0,0"
         Padding="15"
         Background="#F3F4F6"
