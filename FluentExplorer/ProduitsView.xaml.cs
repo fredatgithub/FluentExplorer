@@ -13,44 +13,39 @@ namespace FluentExplorer
     {
       InitializeComponent();
 
-      _produits = new ObservableCollection<Produit>
-            {
-                new Produit
-                {
+      _produits =
+            [
+                new() {
                     Id = 1,
                     Nom = "Ordinateur portable",
                     Categorie = "Informatique",
                     Prix = 899.00m
                 },
-                new Produit
-                {
+                new() {
                     Id = 2,
                     Nom = "Écran 27 pouces",
                     Categorie = "Informatique",
                     Prix = 249.00m
                 },
-                new Produit
-                {
+                new() {
                     Id = 3,
                     Nom = "Clavier mécanique",
                     Categorie = "Accessoires",
                     Prix = 89.90m
                 },
-                new Produit
-                {
+                new() {
                     Id = 4,
                     Nom = "Souris sans fil",
                     Categorie = "Accessoires",
                     Prix = 39.90m
                 },
-                new Produit
-                {
+                new() {
                     Id = 5,
                     Nom = "Station d'accueil",
                     Categorie = "Connectique",
                     Prix = 129.00m
                 }
-            };
+            ];
 
       lvProduits.ItemsSource = _produits;
     }
