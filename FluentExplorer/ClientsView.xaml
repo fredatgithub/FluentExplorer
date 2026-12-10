@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="FluentExplorer.ClientsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
 
   <Grid Margin="30">
 
@@ -20,34 +21,54 @@
     <DockPanel Grid.Row="1"
                    Margin="0,0,0,20">
 
-      <TextBox x:Name="txtRecherche"
-                     Width="250"
-                     Height="35"
-                     VerticalContentAlignment="Center"
-                     Margin="0,0,15,0"
-                     ToolTip="Rechercher un client"
-                     TextChanged="TxtRecherche_TextChanged"/>
+      <ui:TextBox x:Name="txtRecherche"
+            Width="250"
+            Height="36"
+            Margin="0,0,15,0"
+            PlaceholderText="Rechercher un client..."
+            Icon="{ui:SymbolIcon Search24}"
+            TextChanged="TxtRecherche_TextChanged"/>
+
 
       <StackPanel Orientation="Horizontal">
 
-        <Button Content="Ajouter"
-                        Width="100"
-                        Height="35"
-                        Margin="0,0,10,0"
-                        Click="Ajouter_Click"/>
+        <!-- Ajouter -->
+        <ui:Button Content="Ajouter"
+               Appearance="Primary"
+               Width="110"
+               Height="36"
+               Margin="0,0,10,0"
+               Click="Ajouter_Click">
+          <ui:Button.Icon>
+            <ui:SymbolIcon Symbol="Add24"/>
+          </ui:Button.Icon>
+        </ui:Button>
 
-        <Button Content="Modifier"
-                        Width="100"
-                        Height="35"
-                        Margin="0,0,10,0"
-                        Click="Modifier_Click"/>
+        <!-- Modifier -->
+        <ui:Button Content="Modifier"
+               Appearance="Secondary"
+               Width="110"
+               Height="36"
+               Margin="0,0,10,0"
+               Click="Modifier_Click">
+          <ui:Button.Icon>
+            <ui:SymbolIcon Symbol="Edit24"/>
+          </ui:Button.Icon>
+        </ui:Button>
 
-        <Button Content="Supprimer"
-                        Width="100"
-                        Height="35"
-                        Click="Supprimer_Click"/>
+        <!-- Supprimer -->
+        <ui:Button Content="Supprimer"
+               Appearance="Danger"
+               Width="110"
+               Height="36"
+               Click="Supprimer_Click">
+          <ui:Button.Icon>
+            <ui:SymbolIcon Symbol="Delete24"/>
+          </ui:Button.Icon>
+        </ui:Button>
 
       </StackPanel>
+
 
     </DockPanel>
 
