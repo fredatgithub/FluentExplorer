@@ -28,7 +28,7 @@
     <ListView x:Name="lvProduits"
           Grid.Row="2"
           Background="LightYellow"
-          BorderBrush="Red"
+          BorderBrush="Black"
           BorderThickness="2"
           SelectionMode="Single">
 
@@ -48,11 +48,7 @@
         </GridView>
       </ListView.View>
 
-      <ListViewItem>
-        <ListViewItem.Content>
-          <TextBlock Text="Ordinateur portable"/>
-        </ListViewItem.Content>
-      </ListViewItem>
+      
 
     </ListView>
 

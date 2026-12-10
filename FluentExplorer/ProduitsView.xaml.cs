@@ -1,15 +1,57 @@
-﻿using System.Windows.Controls;
+﻿using System.Collections.ObjectModel;
+using System.Windows.Controls;
+using FluentExplorer.Models;
 
 namespace FluentExplorer
 {
-  /// <summary>
-  /// Logique d'interaction pour ProduitsView.xaml
-  /// </summary>
   public partial class ProduitsView: UserControl
   {
+    private ObservableCollection<Produit> _produits;
+
     public ProduitsView()
     {
       InitializeComponent();
+
+      _produits = new ObservableCollection<Produit>
+            {
+                new Produit
+                {
+                    Id = 1,
+                    Nom = "Ordinateur portable",
+                    Categorie = "Informatique",
+                    Prix = 899.00m
+                },
+                new Produit
+                {
+                    Id = 2,
+                    Nom = "Écran 27 pouces",
+                    Categorie = "Informatique",
+                    Prix = 249.00m
+                },
+                new Produit
+                {
+                    Id = 3,
+                    Nom = "Clavier mécanique",
+                    Categorie = "Accessoires",
+                    Prix = 89.90m
+                },
+                new Produit
+                {
+                    Id = 4,
+                    Nom = "Souris sans fil",
+                    Categorie = "Accessoires",
+                    Prix = 39.90m
+                },
+                new Produit
+                {
+                    Id = 5,
+                    Nom = "Station d'accueil",
+                    Categorie = "Connectique",
+                    Prix = 129.00m
+                }
+            };
+
+      lvProduits.ItemsSource = _produits;
     }
   }
 }
