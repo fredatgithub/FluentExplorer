@@ -17,11 +17,19 @@
                       FontWeight="SemiBold"
                       Margin="0,0,0,20"/>
 
-    <ui:TextBlock x:Name="txtNombreProduits" Grid.Row="1"
-        Text="5 produits"
-        FontSize="13"
-        Foreground="Gray"
-        Margin="0,0,0,12"/>
+    <Border Grid.Row="1"
+        HorizontalAlignment="Left"
+        Background="#E8F0FE"
+        CornerRadius="12"
+        Padding="10,4"
+        Margin="0,0,0,12">
+
+      <ui:TextBlock x:Name="txtNombreProduits"
+                  Text="5 produits"
+                  FontSize="12"
+                  FontWeight="SemiBold"
+                  Foreground="#1A3A6E"/>
+    </Border>
 
     <StackPanel Grid.Row="2"
             Orientation="Horizontal"
@@ -137,6 +145,14 @@
       </ListView.ItemTemplate>
 
     </ListView>
+    <ui:TextBlock x:Name="txtAucunProduit"
+              Grid.Row="3"
+              Text="Aucun produit trouvé."
+              FontSize="16"
+              Foreground="Gray"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Visibility="Collapsed"/>
     <Border Grid.Row="4"
         Margin="0,20,0,0"
         Padding="15"

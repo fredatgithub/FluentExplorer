@@ -66,7 +66,7 @@ namespace FluentExplorer
           .ToList();
 
       lvProduits.ItemsSource = produitsFiltres;
-
+      txtAucunProduit.Visibility = produitsFiltres.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
       txtNombreProduits.Text = $"{produitsFiltres.Count} produit(s)";
     }
 
@@ -96,6 +96,7 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         _produits.Add(dialogue.Produit);
+        txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
 
         lvProduits.ItemsSource = _produits;
 
@@ -104,6 +105,11 @@ namespace FluentExplorer
         lvProduits.Items.Refresh();
         _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté avec succès !");
       }
+    }
+
+    private static string Pluralize(int count)
+    {
+      return count > 1 ? "s" : string.Empty;
     }
 
     private void Modifier_Click(object sender, RoutedEventArgs e)
@@ -127,7 +133,7 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         lvProduits.Items.Refresh();
-
+        txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
         // Actualiser également les détails
         txtDetailNom.Text = $"Nom : {produit.Nom}";
         txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
@@ -150,7 +156,7 @@ namespace FluentExplorer
       if (resultat == MessageBoxResult.Yes)
       {
         _produits.Remove(produit);
-
+        txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
         txtDetailNom.Text = "Sélectionnez un produit";
         txtDetailCategorie.Text = string.Empty;
         txtDetailPrix.Text = string.Empty;
