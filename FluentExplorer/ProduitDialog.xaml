@@ -43,7 +43,6 @@
                         Height="36"
                         Margin="0,5,0,15"
                         PlaceholderText="Saisir le prix"/>
-
     </StackPanel>
 
     <StackPanel Grid.Row="2"
@@ -63,9 +62,6 @@
                        Height="36"
                        IsDefault="True"
                        Click="Enregistrer_Click"/>
-
     </StackPanel>
-
   </Grid>
-
 </ui:FluentWindow>

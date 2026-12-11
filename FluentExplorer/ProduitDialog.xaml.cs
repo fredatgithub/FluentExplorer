@@ -49,7 +49,6 @@ namespace FluentExplorer
       Produit.Nom = txtNom.Text.Trim();
       Produit.Categorie = txtCategorie.Text.Trim();
       Produit.Prix = prix;
-
       DialogResult = true;
     }
   }

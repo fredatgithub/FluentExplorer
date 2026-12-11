@@ -79,11 +79,8 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         dialogue.Client.Id = prochainId++;
-
         clients.Add(dialogue.Client);
-
         txtRecherche.Clear();
-        
         dgClients.ItemsSource = clients;
 
         // Notification Fluent
@@ -115,9 +112,7 @@ namespace FluentExplorer
         dgClients.Items.Refresh();
 
         // Notification Fluent
-        _snackbarService.Show(
-            "Client modifié",
-            $"{client.Prenom} {client.Nom} a été modifié avec succès !");
+        _snackbarService.Show("Client modifié", $"{client.Prenom} {client.Nom} a été modifié avec succès !");
       }
     }
 
@@ -144,9 +139,7 @@ namespace FluentExplorer
         dgClients.ItemsSource = clients;
 
         // Notification Fluent
-        _snackbarService.Show(
-            "Client supprimé",
-            $"{nomClient} a été supprimé avec succès !");
+        _snackbarService.Show("Client supprimé", $"{nomClient} a été supprimé avec succès !");
       }
     }
   }

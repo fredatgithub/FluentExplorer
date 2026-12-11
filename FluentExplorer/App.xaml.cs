@@ -8,5 +8,4 @@ namespace FluentExplorer
   public partial class App: Application
   {
   }
-
 }

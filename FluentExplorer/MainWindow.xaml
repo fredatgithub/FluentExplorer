@@ -49,7 +49,7 @@
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
 
-                <ui:NavigationViewItem Content="Paramètres" ="Parametres_Click">
+                <ui:NavigationViewItem Content="Paramètres" Click="Parametres_Click">
                     <ui:NavigationViewItem.Icon>
                         <ui:SymbolIcon Symbol="Settings24"/>
                     </ui:NavigationViewItem.Icon>
@@ -76,7 +76,6 @@
                            HorizontalAlignment="Right"
                            VerticalAlignment="Center"
                            FontSize="14"/>
-
             </DockPanel>
         </Border>
 

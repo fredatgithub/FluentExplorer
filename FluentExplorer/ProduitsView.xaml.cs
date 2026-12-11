@@ -58,7 +58,6 @@ namespace FluentExplorer
     private void TxtRecherche_TextChanged(object sender, TextChangedEventArgs e)
     {
       string recherche = txtRecherche.Text.Trim();
-
       var produitsFiltres = _produits
           .Where(p =>
               p.Nom.Contains(recherche, StringComparison.OrdinalIgnoreCase) ||
@@ -97,9 +96,7 @@ namespace FluentExplorer
       {
         _produits.Add(dialogue.Produit);
         txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
-
         lvProduits.ItemsSource = _produits;
-
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;
         lvProduits.Items.Refresh();
@@ -116,12 +113,7 @@ namespace FluentExplorer
     {
       if (lvProduits.SelectedItem is not Produit produit)
       {
-        MessageBox.Show(
-            "Veuillez sélectionner un produit à modifier.",
-            "Modification",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
-
+        MessageBox.Show("Veuillez sélectionner un produit à modifier.", "Modification", MessageBoxButton.OK, MessageBoxImage.Information);
         return;
       }
 
@@ -147,7 +139,6 @@ namespace FluentExplorer
       if (lvProduits.SelectedItem is not Produit produit)
       {
         MessageBox.Show("Veuillez sélectionner un produit à supprimer.", "Suppression", MessageBoxButton.OK, MessageBoxImage.Information);
-
         return;
       }
 
@@ -157,23 +148,20 @@ namespace FluentExplorer
       {
         _produits.Remove(produit);
         var produitsFiltres = _produits
-    .Where(p =>
-        p.Nom.Contains(txtRecherche.Text.Trim(), StringComparison.OrdinalIgnoreCase) ||
-        p.Categorie.Contains(txtRecherche.Text.Trim(), StringComparison.OrdinalIgnoreCase))
-    .ToList();
+            .Where(p =>
+            p.Nom.Contains(txtRecherche.Text.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            p.Categorie.Contains(txtRecherche.Text.Trim(), StringComparison.OrdinalIgnoreCase))
+            .ToList();
 
         lvProduits.ItemsSource = produitsFiltres;
 
-        txtAucunProduit.Visibility = produitsFiltres.Count == 0
-            ? Visibility.Visible
-            : Visibility.Collapsed;
+        txtAucunProduit.Visibility = produitsFiltres.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
         txtDetailNom.Text = "Sélectionnez un produit";
         txtDetailCategorie.Text = string.Empty;
         txtDetailPrix.Text = string.Empty;
         _snackbarService.Show("Produit supprimé", $"{produit.Nom} a été supprimé avec succès !");
-
       }
     }
 
@@ -191,9 +179,7 @@ namespace FluentExplorer
 
       txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
 
-      txtAucunProduit.Visibility = produitsFiltres.Count == 0
-          ? Visibility.Visible
-          : Visibility.Collapsed;
+      txtAucunProduit.Visibility = produitsFiltres.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
   }
 }

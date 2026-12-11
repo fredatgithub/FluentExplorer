@@ -25,7 +25,6 @@ namespace FluentExplorer
       if (client != null)
       {
         txtTitre.Text = "Modifier un client";
-
         txtNom.Text = Client.Nom;
         txtPrenom.Text = Client.Prenom;
         txtEmail.Text = Client.Email;
@@ -35,15 +34,9 @@ namespace FluentExplorer
 
     private void Enregistrer_Click(object sender, RoutedEventArgs e)
     {
-      if (string.IsNullOrWhiteSpace(txtNom.Text) ||
-          string.IsNullOrWhiteSpace(txtPrenom.Text))
+      if (string.IsNullOrWhiteSpace(txtNom.Text) || string.IsNullOrWhiteSpace(txtPrenom.Text))
       {
-        MessageBox.Show(
-            "Le nom et le prénom sont obligatoires.",
-            "Validation",
-            MessageBoxButton.OK,
-            MessageBoxImage.Warning);
-
+        MessageBox.Show("Le nom et le prénom sont obligatoires.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
         return;
       }
 
@@ -51,7 +44,6 @@ namespace FluentExplorer
       Client.Prenom = txtPrenom.Text.Trim();
       Client.Email = txtEmail.Text.Trim();
       Client.Ville = txtVille.Text.Trim();
-
       DialogResult = true;
     }
   }

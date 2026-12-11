@@ -31,9 +31,7 @@
                   Foreground="#1A3A6E"/>
     </Border>
 
-    <StackPanel Grid.Row="2"
-            Orientation="Horizontal"
-            Margin="0,0,0,20">
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,20">
 
       <ui:TextBox x:Name="txtRecherche"
                 Width="280"
@@ -175,8 +173,6 @@
                       Margin="0,5,0,0"
                       FontWeight="SemiBold"/>
       </StackPanel>
-
     </Border>
-
   </Grid>
 </UserControl>

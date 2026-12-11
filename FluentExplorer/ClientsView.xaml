@@ -18,8 +18,7 @@
               Margin="0,0,0,20"/>
 
     <!-- BARRE D'OUTILS -->
-    <DockPanel Grid.Row="1"
-                   Margin="0,0,0,20">
+    <DockPanel Grid.Row="1" Margin="0,0,0,20">
 
       <ui:TextBox x:Name="txtRecherche"
             Width="250"
@@ -66,10 +65,7 @@
             <ui:SymbolIcon Symbol="Delete24"/>
           </ui:Button.Icon>
         </ui:Button>
-
       </StackPanel>
-
-
     </DockPanel>
 
     <!-- TABLEAU -->
@@ -87,7 +83,6 @@
                   AlternationCount="2"
                   AlternatingRowBackground="#F3F4F6"
                   RowBackground="White">
-
       <DataGrid.Columns>
 
         <DataGridTextColumn Header="ID"
@@ -111,9 +106,6 @@
                                     Width="*"/>
 
       </DataGrid.Columns>
-
     </DataGrid>
-
   </Grid>
-
 </UserControl>
