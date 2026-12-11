@@ -1,5 +1,4 @@
-﻿
-<ui:FluentWindow x:Class="FluentExplorer.MainWindow"
+﻿<ui:FluentWindow x:Class="FluentExplorer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -31,8 +30,7 @@
 
             <ui:NavigationView.MenuItems>
 
-                <ui:NavigationViewItem Content="Accueil"
-                                       Click="Accueil_Click">
+                <ui:NavigationViewItem Content="Accueil" Click="Accueil_Click">
                     <ui:NavigationViewItem.Icon>
                         <ui:SymbolIcon Symbol="Home24"/>
                     </ui:NavigationViewItem.Icon>
@@ -45,15 +43,13 @@
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
 
-                <ui:NavigationViewItem Content="Produits"
-                                       Click="Produits_Click">
+                <ui:NavigationViewItem Content="Produits" Click="Produits_Click">
                     <ui:NavigationViewItem.Icon>
                         <ui:SymbolIcon Symbol="Box24"/>
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
 
-                <ui:NavigationViewItem Content="Paramètres"
-                                       Click="Parametres_Click">
+                <ui:NavigationViewItem Content="Paramètres" ="Parametres_Click">
                     <ui:NavigationViewItem.Icon>
                         <ui:SymbolIcon Symbol="Settings24"/>
                     </ui:NavigationViewItem.Icon>
@@ -100,5 +96,4 @@
     Margin="0,0,0,25"/>
 
     </Grid>
-
 </ui:FluentWindow>
