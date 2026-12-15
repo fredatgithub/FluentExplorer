@@ -25,9 +25,10 @@ namespace FluentExplorer
 
     private async void ChargerProduitsAsync()
     {
-      await Task.Delay(5000);
+      await Task.Delay(2000);
 
       progressChargement.Visibility = Visibility.Collapsed;
+      txtChargement.Visibility = Visibility.Collapsed;
 
       // Initialisation des produits
       _produits =
