@@ -11,6 +11,7 @@ namespace FluentExplorer
   {
     private ObservableCollection<Produit> _produits;
     private readonly ISnackbarService _snackbarService;
+    private bool _chargementEnCours = false;
 
     public ProduitsView(ISnackbarService snackbarService)
     {
@@ -24,22 +25,35 @@ namespace FluentExplorer
 
     private async void ChargerProduitsAsync()
     {
+      if (_chargementEnCours)
+        return;
+
+      _chargementEnCours = true;
+
       AfficherChargement(true);
-      await Task.Delay(2000);
-      AfficherChargement(false);
 
-      // Initialisation des produits
-      _produits =
-    [
-        new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
-        new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
-        new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
-        new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
-        new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
-    ];
+      try
+      {
+        await Task.Delay(2000);
 
-      ActualiserListeProduits();
-      _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
+        _produits =
+        [
+            new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
+            new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
+            new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
+            new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
+            new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
+        ];
+
+        ActualiserListeProduits();
+
+        _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
+      }
+      finally
+      {
+        _chargementEnCours = false;
+        AfficherChargement(false);
+      }
     }
 
     private void TxtRecherche_TextChanged(object sender, TextChangedEventArgs e)
@@ -152,13 +166,15 @@ namespace FluentExplorer
 
     private void AfficherChargement(bool afficher)
     {
-      progressChargement.Visibility = afficher
-          ? Visibility.Visible
-          : Visibility.Collapsed;
+      progressChargement.Visibility = afficher ? Visibility.Visible : Visibility.Collapsed;
+      txtChargement.Visibility = afficher ? Visibility.Visible : Visibility.Collapsed;
+      lvProduits.IsEnabled = !afficher;
+    }
 
-      txtChargement.Visibility = afficher
-          ? Visibility.Visible
-          : Visibility.Collapsed;
+    private void Actualiser_Click(object sender, RoutedEventArgs e)
+    {
+      AfficherChargement(true);
+      ChargerProduitsAsync();
     }
   }
 }

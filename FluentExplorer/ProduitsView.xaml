@@ -73,17 +73,29 @@
         </ui:Button.Icon>
       </ui:Button>
 
+      <ui:Button Content="Actualiser"
+           Appearance="Secondary"
+           Width="110"
+           Height="36"
+           Margin="10,0,0,0"
+           Click="Actualiser_Click">
+        <ui:Button.Icon>
+          <ui:SymbolIcon Symbol="ArrowClockwise24"/>
+        </ui:Button.Icon>
+      </ui:Button>
+
     </StackPanel>
 
     <!-- La ListView sera ajoutée ici -->
     <ListView x:Name="lvProduits"
           Grid.Row="3"
+          IsEnabled="True"
           Background="Transparent"
           BorderThickness="0"
           SelectionMode="Single"
           SelectionChanged="LvProduits_SelectionChanged"
           HorizontalContentAlignment="Stretch">
-      
+
       <ListView.ItemContainerStyle>
         <Style TargetType="ListViewItem">
           <Setter Property="Padding" Value="8"/>
@@ -143,7 +155,7 @@
       </ListView.ItemTemplate>
 
     </ListView>
-    
+
     <ui:ProgressRing x:Name="progressChargement"
                  Grid.Row="3"
                  Width="40"
