@@ -86,7 +86,7 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         _produits.Add(dialogue.Produit);
-        txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
+        ActualiserListeProduits();
         lvProduits.ItemsSource = _produits;
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;
