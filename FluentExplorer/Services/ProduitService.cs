@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using FluentExplorer.Models;
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
-using System.Text.Json.Serialization;
+using FluentExplorer.Models;
 
 namespace FluentExplorer.Services
 {
@@ -56,7 +54,7 @@ namespace FluentExplorer.Services
         }
 
         string json = JsonSerializer.Serialize(produits, _optionsJson);
-
+        NettoyerFichierTemporaire();
         File.WriteAllText(_cheminFichierTemporaire, json);
         if (File.Exists(_cheminFichier))
         {
@@ -71,20 +69,18 @@ namespace FluentExplorer.Services
       }
       catch (UnauthorizedAccessException exception)
       {
-        System.Diagnostics.Debug.WriteLine(
-            $"Accès refusé : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Accès refusé : ProduitService.SauvegarderProduits : {exception.Message}");
       }
       catch (IOException exception)
       {
-        System.Diagnostics.Debug.WriteLine(
-            $"Erreur d'écriture : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Erreur d'écriture : ProduitService.SauvegarderProduits : {exception.Message}");
       }
       catch (Exception exception)
       {
-        System.Diagnostics.Debug.WriteLine(
-            $"Erreur inattendue : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Erreur inattendue : ProduitService.SauvegarderProduits : {exception.Message}");
       }
 
+      NettoyerFichierTemporaire();
       return false;
     }
 
@@ -94,33 +90,53 @@ namespace FluentExplorer.Services
       {
         if (!File.Exists(_cheminFichier))
         {
-          return new List<Produit>();
+          return [];
         }
 
         string json = File.ReadAllText(_cheminFichier);
 
         List<Produit>? produits = JsonSerializer.Deserialize<List<Produit>>(json, _optionsJson);
 
-        return produits ?? new List<Produit>();
+        return produits ?? [];
       }
       catch (UnauthorizedAccessException exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Accès refusé : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Accès refusé : ProduitService.ChargerProduits : {exception.Message}");
       }
       catch (IOException exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Erreur de lecture : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Erreur de lecture : ProduitService.ChargerProduits : {exception.Message}");
       }
       catch (JsonException exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Erreur de format JSON : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Erreur de format JSON : ProduitService.ChargerProduits : {exception.Message}");
       }
       catch (Exception exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Erreur inattendue : {exception.Message}");
+        System.Diagnostics.Debug.WriteLine($"Erreur inattendue : ProduitService.ChargerProduits : {exception.Message}");
       }
 
-      return new List<Produit>();
+      return [];
+    }
+
+    private void NettoyerFichierTemporaire()
+    {
+      try
+      {
+        if (File.Exists(_cheminFichierTemporaire))
+        {
+          File.Delete(_cheminFichierTemporaire);
+        }
+      }
+      catch (Exception exception)
+      {
+        System.Diagnostics.Debug.WriteLine($"Impossible de supprimer le fichier temporaire : {exception.Message}");
+      }
+    }
+
+    public bool ExisteFichierProduits()
+    {
+      return File.Exists(_cheminFichier);
     }
   }
 }
