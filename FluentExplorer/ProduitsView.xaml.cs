@@ -4,54 +4,42 @@ using System.Windows.Controls;
 using FluentExplorer.Models;
 using Wpf.Ui;
 using Wpf.Ui.Extensions;
+using System.Threading.Tasks;
 
 namespace FluentExplorer
 {
   public partial class ProduitsView: UserControl
   {
-    private readonly ObservableCollection<Produit> _produits;
+    private ObservableCollection<Produit> _produits;
     private readonly ISnackbarService _snackbarService;
 
-    public ProduitsView(SnackbarService snackbarService)
+    public ProduitsView(ISnackbarService snackbarService)
     {
       InitializeComponent();
+
       _snackbarService = snackbarService;
-      _produits =
-            [
-                new() {
-                    Id = 1,
-                    Nom = "Ordinateur portable",
-                    Categorie = "Informatique",
-                    Prix = 899.00m
-                },
-                new() {
-                    Id = 2,
-                    Nom = "Écran 27 pouces",
-                    Categorie = "Informatique",
-                    Prix = 249.00m
-                },
-                new() {
-                    Id = 3,
-                    Nom = "Clavier mécanique",
-                    Categorie = "Accessoires",
-                    Prix = 89.90m
-                },
-                new() {
-                    Id = 4,
-                    Nom = "Souris sans fil",
-                    Categorie = "Accessoires",
-                    Prix = 39.90m
-                },
-                new() {
-                    Id = 5,
-                    Nom = "Station d'accueil",
-                    Categorie = "Connectique",
-                    Prix = 129.00m
-                }
-            ];
+      progressChargement.Visibility = Visibility.Visible;
+
+      ChargerProduitsAsync();
+    }
+
+    private async void ChargerProduitsAsync()
+    {
+      await Task.Delay(2000);
+
+      progressChargement.Visibility = Visibility.Collapsed;
+
+      // Initialisation des produits
+      _produits = new ObservableCollection<Produit>
+    {
+        new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
+        new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
+        new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
+        new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
+        new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
+    };
 
       ActualiserListeProduits();
-      _snackbarService = snackbarService;
     }
 
     private void TxtRecherche_TextChanged(object sender, TextChangedEventArgs e)
@@ -85,7 +73,6 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         _produits.Add(dialogue.Produit);
-        //ActualiserListeProduits();
         lvProduits.ItemsSource = _produits;
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;

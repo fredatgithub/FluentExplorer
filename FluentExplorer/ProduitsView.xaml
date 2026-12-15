@@ -143,6 +143,14 @@
       </ListView.ItemTemplate>
 
     </ListView>
+    <ui:ProgressRing x:Name="progressChargement"
+                 Grid.Row="3"
+                 Width="40"
+                 Height="40"
+                 IsIndeterminate="True"
+                 Visibility="Collapsed"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"/>
     <ui:TextBlock x:Name="txtAucunProduit"
               Grid.Row="3"
               Text="Aucun produit trouvé."
