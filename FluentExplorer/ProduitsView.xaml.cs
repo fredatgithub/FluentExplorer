@@ -26,7 +26,9 @@ namespace FluentExplorer
     private async void ChargerProduitsAsync()
     {
       if (_chargementEnCours)
+      {
         return;
+      }
 
       _chargementEnCours = true;
 
@@ -35,7 +37,6 @@ namespace FluentExplorer
       try
       {
         await Task.Delay(2000);
-
         _produits =
         [
             new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
@@ -48,6 +49,10 @@ namespace FluentExplorer
         ActualiserListeProduits();
 
         _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
+      }
+      catch (Exception exception)
+      {
+        _snackbarService.Show("Erreur de chargement", exception.Message);
       }
       finally
       {
@@ -173,8 +178,12 @@ namespace FluentExplorer
 
     private void Actualiser_Click(object sender, RoutedEventArgs e)
     {
-      AfficherChargement(true);
-      ChargerProduitsAsync();
+      var resultat = MessageBox.Show("Voulez-vous vraiment recharger les produits ?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+      if (resultat == MessageBoxResult.Yes)
+      {
+        ChargerProduitsAsync();
+      }
     }
   }
 }
