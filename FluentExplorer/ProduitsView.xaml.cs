@@ -25,21 +25,22 @@ namespace FluentExplorer
 
     private async void ChargerProduitsAsync()
     {
-      await Task.Delay(2000);
+      await Task.Delay(5000);
 
       progressChargement.Visibility = Visibility.Collapsed;
 
       // Initialisation des produits
-      _produits = new ObservableCollection<Produit>
-    {
+      _produits =
+    [
         new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
         new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
         new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
         new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
         new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
-    };
+    ];
 
       ActualiserListeProduits();
+      _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
     }
 
     private void TxtRecherche_TextChanged(object sender, TextChangedEventArgs e)
