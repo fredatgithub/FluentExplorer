@@ -50,8 +50,7 @@ namespace FluentExplorer
                 }
             ];
 
-      lvProduits.ItemsSource = _produits;
-      txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
+      ActualiserListeProduits();
       _snackbarService = snackbarService;
     }
 
@@ -86,7 +85,7 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         _produits.Add(dialogue.Produit);
-        ActualiserListeProduits();
+        //ActualiserListeProduits();
         lvProduits.ItemsSource = _produits;
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;
