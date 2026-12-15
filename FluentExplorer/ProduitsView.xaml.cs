@@ -116,6 +116,7 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         lvProduits.Items.Refresh();
+        ActualiserListeProduits();
         txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
         // Actualiser également les détails
         txtDetailNom.Text = $"Nom : {produit.Nom}";
