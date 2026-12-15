@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using FluentExplorer.Models;
 using Wpf.Ui;
 using Wpf.Ui.Extensions;
+using FluentExplorer.Services;
 
 namespace FluentExplorer
 {
@@ -12,6 +13,7 @@ namespace FluentExplorer
     private ObservableCollection<Produit> _produits;
     private readonly ISnackbarService _snackbarService;
     private bool _chargementEnCours = false;
+    private readonly ProduitService _produitService = new();
 
     public ProduitsView(ISnackbarService snackbarService)
     {
@@ -37,15 +39,23 @@ namespace FluentExplorer
       try
       {
         await Task.Delay(2000);
-        _produits =
-        [
-            new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
-            new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
-            new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
-            new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
-            new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
-        ];
+        List<Produit> produitsCharges = _produitService.ChargerProduits();
 
+        if (produitsCharges.Count == 0)
+        {
+          produitsCharges =
+          [
+              new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
+              new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
+              new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
+              new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
+              new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
+          ];
+
+          _produitService.SauvegarderProduits(produitsCharges);
+        }
+
+        _produits = new ObservableCollection<Produit>(produitsCharges);
         ActualiserListeProduits();
 
         _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
@@ -91,7 +101,15 @@ namespace FluentExplorer
 
       if (dialogue.ShowDialog() == true)
       {
+        dialogue.Produit.Id = GenererNouvelId();
         _produits.Add(dialogue.Produit);
+        bool sauvegardeReussie = _produitService.SauvegarderProduits(_produits.ToList());
+
+        if (!sauvegardeReussie)
+        {
+          _snackbarService.Show("Erreur de sauvegarde", "Le produit a été ajouté, mais n'a pas pu être enregistré.");
+        }
+
         lvProduits.ItemsSource = _produits;
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;
@@ -121,6 +139,13 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         lvProduits.Items.Refresh();
+        bool sauvegardeReussie = _produitService.SauvegarderProduits(_produits.ToList());
+
+        if (!sauvegardeReussie)
+        {
+          _snackbarService.Show("Erreur de sauvegarde", "Les modifications ont été effectuées, mais n'ont pas pu être enregistrées.");
+        }
+
         ActualiserListeProduits();
         txtNombreProduits.Text = $"{_produits.Count} produit{Pluralize(_produits.Count)}";
         // Actualiser également les détails
@@ -144,7 +169,13 @@ namespace FluentExplorer
       if (resultat == MessageBoxResult.Yes)
       {
         _produits.Remove(produit);
-       ActualiserListeProduits();
+        bool sauvegardeReussie = _produitService.SauvegarderProduits(_produits.ToList());
+
+        if (!sauvegardeReussie)
+        {
+          _snackbarService.Show("Erreur de sauvegarde", "Le produit a été supprimé, mais la suppression n'a pas pu être enregistrée.");
+        }
+        ActualiserListeProduits();
         txtDetailNom.Text = "Sélectionnez un produit";
         txtDetailCategorie.Text = string.Empty;
         txtDetailPrix.Text = string.Empty;
@@ -184,6 +215,11 @@ namespace FluentExplorer
       {
         ChargerProduitsAsync();
       }
+    }
+
+    private int GenererNouvelId()
+    {
+      return _produits.Count > 0 ? _produits.Max(p => p.Id) + 1 : 1;
     }
   }
 }
