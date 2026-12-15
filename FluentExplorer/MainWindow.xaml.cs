@@ -47,5 +47,10 @@ namespace FluentExplorer
         Margin = new Thickness(30)
       };
     }
+
+    private void Exit_Click(object sender, RoutedEventArgs e)
+    {
+      Application.Current.Shutdown();
+    }
   }
 }

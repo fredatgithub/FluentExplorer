@@ -55,7 +55,13 @@
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
 
-            </ui:NavigationView.MenuItems>
+        <ui:NavigationViewItem Content="Quitter" Click="Exit_Click">
+          <ui:NavigationViewItem.Icon>
+            <ui:SymbolIcon Symbol="ArrowExit20"/>
+          </ui:NavigationViewItem.Icon>
+        </ui:NavigationViewItem>
+
+      </ui:NavigationView.MenuItems>
         </ui:NavigationView>
 
         <!-- Barre supérieure -->
