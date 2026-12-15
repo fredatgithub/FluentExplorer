@@ -40,6 +40,8 @@ namespace FluentExplorer
         return;
       }
 
+      // replace dot with comma for decimal parsing
+      txtPrix.Text = txtPrix.Text.Replace('.', ',');
       if (!decimal.TryParse(txtPrix.Text, out decimal prix) || prix < 0)
       {
         System.Windows.MessageBox.Show("Veuillez saisir un prix valide.");

@@ -9,7 +9,13 @@ namespace FluentExplorer.Services
   public class ProduitService
   {
     private readonly string _cheminFichier = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "produits.json");
+    private readonly string _cheminFichierTemporaire;
     private readonly JsonSerializerOptions _optionsJson = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+
+    public ProduitService()
+    {
+      _cheminFichierTemporaire = _cheminFichier + ".tmp";
+    }
 
     private bool CreerDossierSiNecessaire()
     {
@@ -51,7 +57,15 @@ namespace FluentExplorer.Services
 
         string json = JsonSerializer.Serialize(produits, _optionsJson);
 
-        File.WriteAllText(_cheminFichier, json);
+        File.WriteAllText(_cheminFichierTemporaire, json);
+        if (File.Exists(_cheminFichier))
+        {
+          File.Replace(_cheminFichierTemporaire, _cheminFichier, null);
+        }
+        else
+        {
+          File.Move(_cheminFichierTemporaire, _cheminFichier);
+        }
 
         return true;
       }
