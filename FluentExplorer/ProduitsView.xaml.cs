@@ -4,7 +4,6 @@ using System.Windows.Controls;
 using FluentExplorer.Models;
 using Wpf.Ui;
 using Wpf.Ui.Extensions;
-using System.Threading.Tasks;
 
 namespace FluentExplorer
 {
@@ -25,10 +24,9 @@ namespace FluentExplorer
 
     private async void ChargerProduitsAsync()
     {
+      AfficherChargement(true);
       await Task.Delay(2000);
-
-      progressChargement.Visibility = Visibility.Collapsed;
-      txtChargement.Visibility = Visibility.Collapsed;
+      AfficherChargement(false);
 
       // Initialisation des produits
       _produits =
@@ -150,6 +148,17 @@ namespace FluentExplorer
       txtNombreProduits.Text = $"{produitsFiltres.Count} produit{Pluralize(produitsFiltres.Count)}";
 
       txtAucunProduit.Visibility = produitsFiltres.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void AfficherChargement(bool afficher)
+    {
+      progressChargement.Visibility = afficher
+          ? Visibility.Visible
+          : Visibility.Collapsed;
+
+      txtChargement.Visibility = afficher
+          ? Visibility.Visible
+          : Visibility.Collapsed;
     }
   }
 }
