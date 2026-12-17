@@ -169,7 +169,24 @@ namespace FluentExplorer.Services
     {
       string json = File.ReadAllText(chemin);
 
-      return JsonSerializer.Deserialize<List<Produit>>(json, _optionsJson) ?? [];
+      List<Produit> produits = JsonSerializer.Deserialize<List<Produit>>(json, _optionsJson) ?? [];
+
+      HashSet<Guid> identifiants = [];
+
+      foreach (Produit produit in produits)
+      {
+        if (produit.Id == Guid.Empty)
+        {
+          throw new JsonException("Un produit possède un identifiant GUID vide.");
+        }
+
+        if (!identifiants.Add(produit.Id))
+        {
+          throw new JsonException($"Identifiant GUID en double : {produit.Id}");
+        }
+      }
+
+      return produits;
     }
   }
 }

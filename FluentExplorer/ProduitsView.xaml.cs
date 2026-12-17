@@ -11,7 +11,7 @@ namespace FluentExplorer
 {
   public partial class ProduitsView: UserControl
   {
-    private ObservableCollection<Produit> _produits = new();
+    private ObservableCollection<Produit> _produits = [];
     private readonly ISnackbarService _snackbarService;
     private bool _chargementEnCours = false;
     private readonly ProduitService _produitService = new();
@@ -46,11 +46,11 @@ namespace FluentExplorer
         {
           produitsCharges =
           [
-              new Produit { Id = 1, Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
-              new Produit { Id = 2, Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
-              new Produit { Id = 3, Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
-              new Produit { Id = 4, Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
-              new Produit { Id = 5, Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
+              new Produit { Id = Guid.NewGuid(), Nom = "Ordinateur portable", Categorie = "Informatique", Prix = 899.00m },
+              new Produit { Id = Guid.NewGuid(), Nom = "Écran 27 pouces", Categorie = "Informatique", Prix = 249.00m },
+              new Produit { Id = Guid.NewGuid(), Nom = "Clavier mécanique", Categorie = "Accessoires", Prix = 89.90m },
+              new Produit { Id = Guid.NewGuid(), Nom = "Souris sans fil", Categorie = "Accessoires", Prix = 39.90m },
+              new Produit { Id = Guid.NewGuid(), Nom = "Station d'accueil", Categorie = "Connectique", Prix = 129.00m }
           ];
 
           _produitService.SauvegarderProduits(produitsCharges);
@@ -108,9 +108,15 @@ namespace FluentExplorer
 
       if (dialogue.ShowDialog() == true)
       {
-        dialogue.Produit.Id = GenererNouvelId();
         _produits.Add(dialogue.Produit);
-        bool sauvegardeReussie = _produitService.SauvegarderProduits(_produits.ToList());
+        bool sauvegardeReussie = _produitService.SauvegarderProduits([.. _produits]);
+        if (!sauvegardeReussie)
+        {
+          _produits.Remove(dialogue.Produit);
+          ActualiserListeProduits();
+          _snackbarService.Show("Ajout annulé", "La sauvegarde a échoué. Le produit a été retiré de la liste.");
+          return;
+        }
 
         if (!sauvegardeReussie)
         {
@@ -141,7 +147,11 @@ namespace FluentExplorer
         return;
       }
 
-      ProduitDialog dialogue = new ProduitDialog(produit)
+      string ancienNom = produit.Nom;
+      string ancienneCategorie = produit.Categorie;
+      decimal ancienPrix = produit.Prix;
+
+      ProduitDialog dialogue = new(produit)
       {
         Owner = Window.GetWindow(this)
       };
@@ -153,15 +163,24 @@ namespace FluentExplorer
 
         if (!sauvegardeReussie)
         {
-          _snackbarService.Show(
-              "Erreur de sauvegarde",
-              "Les modifications ont été effectuées, mais n'ont pas pu être enregistrées sur le disque.");
+          // Restaurer les anciennes valeurs
+          produit.Nom = ancienNom;
+          produit.Categorie = ancienneCategorie;
+          produit.Prix = ancienPrix;
+
+          // Actualiser l'affichage
+          ActualiserListeProduits();
+          lvProduits.Items.Refresh();
+
+          txtDetailNom.Text = $"Nom : {produit.Nom}";
+          txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
+          txtDetailPrix.Text = $"Prix : {produit.Prix:N2} €";
+
+          _snackbarService.Show("Modification annulée", "La sauvegarde a échoué. Les anciennes valeurs ont été restaurées.");
         }
         else
         {
-          _snackbarService.Show(
-              "Produit modifié",
-              $"{produit.Nom} a été modifié et enregistré avec succès !");
+          _snackbarService.Show("Produit modifié", $"{produit.Nom} a été modifié et enregistré avec succès !");
         }
 
         ActualiserListeProduits();
@@ -185,20 +204,25 @@ namespace FluentExplorer
 
       if (resultat == MessageBoxResult.Yes)
       {
+        int anciennePosition = _produits.IndexOf(produit);
         _produits.Remove(produit);
         bool sauvegardeReussie = _produitService.SauvegarderProduits(_produits.ToList());
 
         if (!sauvegardeReussie)
         {
-          _snackbarService.Show(
-              "Erreur de sauvegarde",
-              "Le produit a été supprimé de la liste, mais la suppression n'a pas pu être enregistrée sur le disque.");
+          // Réinsérer le produit à sa position initiale
+          _produits.Insert(anciennePosition, produit);
+
+          // Actualiser l'affichage
+          ActualiserListeProduits();
+
+          lvProduits.SelectedItem = produit;
+
+          _snackbarService.Show("Suppression annulée", "La sauvegarde a échoué. Le produit a été restauré.");
         }
         else
         {
-          _snackbarService.Show(
-              "Produit supprimé",
-              $"{produit.Nom} a été supprimé et la modification a été enregistrée avec succès !");
+          _snackbarService.Show("Produit supprimé", $"{produit.Nom} a été supprimé et la modification a été enregistrée avec succès !");
         }
 
         ActualiserListeProduits();
@@ -240,11 +264,6 @@ namespace FluentExplorer
       {
         ChargerProduitsAsync();
       }
-    }
-
-    private int GenererNouvelId()
-    {
-      return _produits.Count > 0 ? _produits.Max(p => p.Id) + 1 : 1;
     }
   }
 }
