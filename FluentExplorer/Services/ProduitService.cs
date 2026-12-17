@@ -10,6 +10,7 @@ namespace FluentExplorer.Services
     private readonly string _cheminFichierTemporaire;
     private readonly string _cheminFichierSauvegarde;
     private readonly JsonSerializerOptions _optionsJson = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+    public string DernierMessageErreur { get; private set; } = string.Empty;
 
     public ProduitService()
     {
@@ -48,6 +49,7 @@ namespace FluentExplorer.Services
 
     public bool SauvegarderProduits(List<Produit> produits)
     {
+      DernierMessageErreur = string.Empty;
       try
       {
         if (!CreerDossierSiNecessaire())
@@ -71,15 +73,21 @@ namespace FluentExplorer.Services
       }
       catch (UnauthorizedAccessException exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Accès refusé : ProduitService.SauvegarderProduits : {exception.Message}");
+        DernierMessageErreur = $"Accès refusé : {exception.Message}";
+
+        System.Diagnostics.Debug.WriteLine($"ProduitService.SauvegarderProduits : {DernierMessageErreur}");
       }
       catch (IOException exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Erreur d'écriture : ProduitService.SauvegarderProduits : {exception.Message}");
+        DernierMessageErreur = $"Erreur d'écriture : {exception.Message}";
+
+        System.Diagnostics.Debug.WriteLine($"ProduitService.SauvegarderProduits : {DernierMessageErreur}");
       }
       catch (Exception exception)
       {
-        System.Diagnostics.Debug.WriteLine($"Erreur inattendue : ProduitService.SauvegarderProduits : {exception.Message}");
+        DernierMessageErreur = $"Erreur inattendue : {exception.Message}";
+
+        System.Diagnostics.Debug.WriteLine($"ProduitService.SauvegarderProduits : {DernierMessageErreur}");
       }
 
       NettoyerFichierTemporaire();

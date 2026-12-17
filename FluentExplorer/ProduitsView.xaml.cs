@@ -109,28 +109,24 @@ namespace FluentExplorer
       if (dialogue.ShowDialog() == true)
       {
         _produits.Add(dialogue.Produit);
+
         bool sauvegardeReussie = _produitService.SauvegarderProduits([.. _produits]);
+
         if (!sauvegardeReussie)
         {
           _produits.Remove(dialogue.Produit);
           ActualiserListeProduits();
-          _snackbarService.Show("Ajout annulé", "La sauvegarde a échoué. Le produit a été retiré de la liste.");
-          return;
-        }
 
-        if (!sauvegardeReussie)
-        {
-          _snackbarService.Show("Erreur de sauvegarde", "Le produit a été ajouté à la liste, mais n'a pas pu être enregistré sur le disque.");
-        }
-        else
-        {
-          _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté et enregistré avec succès !");
+          _snackbarService.Show("Ajout annulé", $"La sauvegarde a échoué : {_produitService.DernierMessageErreur}");
+          return;
         }
 
         lvProduits.ItemsSource = _produits;
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;
         lvProduits.Items.Refresh();
+
+        _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté et enregistré avec succès !");
       }
     }
 
@@ -176,7 +172,7 @@ namespace FluentExplorer
           txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
           txtDetailPrix.Text = $"Prix : {produit.Prix:N2} €";
 
-          _snackbarService.Show("Modification annulée", "La sauvegarde a échoué. Les anciennes valeurs ont été restaurées.");
+          _snackbarService.Show("Modification annulée", $"La sauvegarde a échoué : {_produitService.DernierMessageErreur}. Les anciennes valeurs ont été restaurées.");
         }
         else
         {
@@ -218,7 +214,7 @@ namespace FluentExplorer
 
           lvProduits.SelectedItem = produit;
 
-          _snackbarService.Show("Suppression annulée", "La sauvegarde a échoué. Le produit a été restauré.");
+          _snackbarService.Show("Suppression annulée", $"La sauvegarde a échoué : {_produitService.DernierMessageErreur}. Le produit a été restauré.");
         }
         else
         {
