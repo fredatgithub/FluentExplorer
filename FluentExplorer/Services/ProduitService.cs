@@ -110,6 +110,7 @@ namespace FluentExplorer.Services
       catch (JsonException exception)
       {
         System.Diagnostics.Debug.WriteLine($"Erreur de format JSON : ProduitService.ChargerProduits : {exception.Message}");
+        throw;
       }
       catch (Exception exception)
       {

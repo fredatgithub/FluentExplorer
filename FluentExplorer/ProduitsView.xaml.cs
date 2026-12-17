@@ -5,6 +5,7 @@ using FluentExplorer.Models;
 using Wpf.Ui;
 using Wpf.Ui.Extensions;
 using FluentExplorer.Services;
+using System.Text.Json;
 
 namespace FluentExplorer
 {
@@ -41,7 +42,7 @@ namespace FluentExplorer
         await Task.Delay(2000);
         List<Produit> produitsCharges = _produitService.ChargerProduits();
 
-        if (produitsCharges.Count == 0)
+        if (!_produitService.ExisteFichierProduits())
         {
           produitsCharges =
           [
@@ -59,6 +60,11 @@ namespace FluentExplorer
         ActualiserListeProduits();
 
         _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
+      }
+      catch (JsonException exception)
+      {
+        _snackbarService.Show("Fichier JSON invalide", "Le fichier produits.json est corrompu ou son format est incorrect.");
+        System.Diagnostics.Debug.WriteLine(exception.Message);
       }
       catch (Exception exception)
       {

@@ -172,7 +172,7 @@
               HorizontalAlignment="Center"
               VerticalAlignment="Center"
               Foreground="Gray"
-              Visibility="Visible"/>
+              Visibility="Collapsed"/>
 
     <ui:TextBlock x:Name="txtAucunProduit"
               Grid.Row="3"
