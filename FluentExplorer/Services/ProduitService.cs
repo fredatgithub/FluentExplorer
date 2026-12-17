@@ -179,22 +179,45 @@ namespace FluentExplorer.Services
 
       List<Produit> produits = JsonSerializer.Deserialize<List<Produit>>(json, _optionsJson) ?? [];
 
-      HashSet<Guid> identifiants = [];
-
-      foreach (Produit produit in produits)
+      if (!VerifierProduits(produits))
       {
-        if (produit.Id == Guid.Empty)
-        {
-          throw new JsonException("Un produit possède un identifiant GUID vide.");
-        }
+        throw new JsonException("Le fichier contient des produits incomplets ou invalides.");
+      }
 
-        if (!identifiants.Add(produit.Id))
-        {
-          throw new JsonException($"Identifiant GUID en double : {produit.Id}");
-        }
+      if (!VerifierIntegriteGuid(produits))
+      {
+        throw new JsonException("Le fichier contient des GUID vides ou des GUID en double.");
       }
 
       return produits;
+    }
+
+    private static bool VerifierGuid(List<Produit> produits)
+    {
+      return produits.All(p => p.Id != Guid.Empty);
+    }
+
+    private static bool VerifierGuidUniques(List<Produit> produits)
+    {
+      return produits.Select(p => p.Id).Distinct().Count() == produits.Count;
+    }
+
+    private static bool VerifierIntegriteGuid(List<Produit> produits)
+    {
+      return VerifierGuid(produits) && VerifierGuidUniques(produits);
+    }
+
+    private static bool VerifierProduit(Produit produit)
+    {
+      return produit != null
+          && !string.IsNullOrWhiteSpace(produit.Nom)
+          && !string.IsNullOrWhiteSpace(produit.Categorie)
+          && produit.Prix >= 0;
+    }
+
+    private static bool VerifierProduits(List<Produit> produits)
+    {
+      return produits.All(VerifierProduit);
     }
   }
 }
