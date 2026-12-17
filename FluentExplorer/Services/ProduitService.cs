@@ -11,6 +11,7 @@ namespace FluentExplorer.Services
     private readonly string _cheminFichierSauvegarde;
     private readonly JsonSerializerOptions _optionsJson = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     public string DernierMessageErreur { get; private set; } = string.Empty;
+    public bool FichierRestaureDepuisSauvegarde { get; private set; } = false;
 
     public ProduitService()
     {
@@ -96,6 +97,9 @@ namespace FluentExplorer.Services
 
     public List<Produit> ChargerProduits()
     {
+      FichierRestaureDepuisSauvegarde = false;
+      DernierMessageErreur = string.Empty;
+
       try
       {
         // 1. Essayer de charger le fichier principal
@@ -123,7 +127,7 @@ namespace FluentExplorer.Services
 
           // 3. Restaurer le fichier principal
           File.Copy(_cheminFichierSauvegarde, _cheminFichier, true);
-
+          FichierRestaureDepuisSauvegarde = true;
           System.Diagnostics.Debug.WriteLine("Fichier produits.json restauré depuis le fichier .bak.");
 
           return produits;

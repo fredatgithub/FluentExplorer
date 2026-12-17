@@ -59,7 +59,14 @@ namespace FluentExplorer
         _produits = new ObservableCollection<Produit>(produitsCharges);
         ActualiserListeProduits();
 
-        _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
+        if (_produitService.FichierRestaureDepuisSauvegarde)
+        {
+          _snackbarService.Show("Sauvegarde restaurée", "Le fichier produits.json était invalide. Les données ont été récupérées depuis le fichier .bak.");
+        }
+        else
+        {
+          _snackbarService.Show("Chargement terminé", $"{_produits.Count} produit{Pluralize(_produits.Count)} chargé{Pluralize(_produits.Count)} avec succès !");
+        }
       }
       catch (JsonException exception)
       {
