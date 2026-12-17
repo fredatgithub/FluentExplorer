@@ -55,10 +55,10 @@ namespace FluentExplorer.Services
 
         string json = JsonSerializer.Serialize(produits, _optionsJson);
         NettoyerFichierTemporaire();
-        File.WriteAllText(_cheminFichierTemporaire, json);
+        File.WriteAllText(_cheminFichierTemporaire, json, System.Text.Encoding.UTF8);
         if (File.Exists(_cheminFichier))
         {
-          File.Replace(_cheminFichierTemporaire, _cheminFichier, null);
+          File.Replace(_cheminFichierTemporaire, _cheminFichier, _cheminFichier + ".bak");
         }
         else
         {
