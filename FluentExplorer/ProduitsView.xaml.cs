@@ -113,14 +113,17 @@ namespace FluentExplorer
 
         if (!sauvegardeReussie)
         {
-          _snackbarService.Show("Erreur de sauvegarde", "Le produit a été ajouté, mais n'a pas pu être enregistré.");
+          _snackbarService.Show("Erreur de sauvegarde", "Le produit a été ajouté à la liste, mais n'a pas pu être enregistré sur le disque.");
+        }
+        else
+        {
+          _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté et enregistré avec succès !");
         }
 
         lvProduits.ItemsSource = _produits;
         txtRecherche.Text = string.Empty;
         txtAucunProduit.Visibility = Visibility.Collapsed;
         lvProduits.Items.Refresh();
-        _snackbarService.Show("Produit ajouté", $"{dialogue.Produit.Nom} a été ajouté avec succès !");
       }
     }
 
@@ -149,7 +152,15 @@ namespace FluentExplorer
 
         if (!sauvegardeReussie)
         {
-          _snackbarService.Show("Erreur de sauvegarde", "Les modifications ont été effectuées, mais n'ont pas pu être enregistrées.");
+          _snackbarService.Show(
+              "Erreur de sauvegarde",
+              "Les modifications ont été effectuées, mais n'ont pas pu être enregistrées sur le disque.");
+        }
+        else
+        {
+          _snackbarService.Show(
+              "Produit modifié",
+              $"{produit.Nom} a été modifié et enregistré avec succès !");
         }
 
         ActualiserListeProduits();
@@ -158,7 +169,6 @@ namespace FluentExplorer
         txtDetailNom.Text = $"Nom : {produit.Nom}";
         txtDetailCategorie.Text = $"Catégorie : {produit.Categorie}";
         txtDetailPrix.Text = $"Prix : {produit.Prix:N2} €";
-        _snackbarService.Show("Produit modifié", $"{produit.Nom} a été modifié avec succès !");
       }
     }
 
@@ -179,13 +189,21 @@ namespace FluentExplorer
 
         if (!sauvegardeReussie)
         {
-          _snackbarService.Show("Erreur de sauvegarde", "Le produit a été supprimé, mais la suppression n'a pas pu être enregistrée.");
+          _snackbarService.Show(
+              "Erreur de sauvegarde",
+              "Le produit a été supprimé de la liste, mais la suppression n'a pas pu être enregistrée sur le disque.");
         }
+        else
+        {
+          _snackbarService.Show(
+              "Produit supprimé",
+              $"{produit.Nom} a été supprimé et la modification a été enregistrée avec succès !");
+        }
+
         ActualiserListeProduits();
         txtDetailNom.Text = "Sélectionnez un produit";
         txtDetailCategorie.Text = string.Empty;
         txtDetailPrix.Text = string.Empty;
-        _snackbarService.Show("Produit supprimé", $"{produit.Nom} a été supprimé avec succès !");
       }
     }
 
