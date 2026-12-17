@@ -8,11 +8,13 @@ namespace FluentExplorer.Services
   {
     private readonly string _cheminFichier = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "produits.json");
     private readonly string _cheminFichierTemporaire;
+    private readonly string _cheminFichierSauvegarde;
     private readonly JsonSerializerOptions _optionsJson = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
     public ProduitService()
     {
       _cheminFichierTemporaire = _cheminFichier + ".tmp";
+      _cheminFichierSauvegarde = _cheminFichier + ".bak";
     }
 
     private bool CreerDossierSiNecessaire()
@@ -88,16 +90,38 @@ namespace FluentExplorer.Services
     {
       try
       {
-        if (!File.Exists(_cheminFichier))
+        // 1. Essayer de charger le fichier principal
+        if (File.Exists(_cheminFichier))
         {
+          try
+          {
+            return LireFichierProduits(_cheminFichier);
+          }
+          catch (JsonException exception)
+          {
+            System.Diagnostics.Debug.WriteLine($"JSON principal invalide : {exception.Message}");
+          }
+        }
+        else if (!File.Exists(_cheminFichierSauvegarde))
+        {
+          // Première utilisation : aucun fichier disponible
           return [];
         }
 
-        string json = File.ReadAllText(_cheminFichier);
+        // 2. Essayer le fichier de sauvegarde
+        if (File.Exists(_cheminFichierSauvegarde))
+        {
+          List<Produit> produits = LireFichierProduits(_cheminFichierSauvegarde);
 
-        List<Produit>? produits = JsonSerializer.Deserialize<List<Produit>>(json, _optionsJson);
+          // 3. Restaurer le fichier principal
+          File.Copy(_cheminFichierSauvegarde, _cheminFichier, true);
 
-        return produits ?? [];
+          System.Diagnostics.Debug.WriteLine("Fichier produits.json restauré depuis le fichier .bak.");
+
+          return produits;
+        }
+
+        return [];
       }
       catch (UnauthorizedAccessException exception)
       {
@@ -110,6 +134,7 @@ namespace FluentExplorer.Services
       catch (JsonException exception)
       {
         System.Diagnostics.Debug.WriteLine($"Erreur de format JSON : ProduitService.ChargerProduits : {exception.Message}");
+
         throw;
       }
       catch (Exception exception)
@@ -138,6 +163,13 @@ namespace FluentExplorer.Services
     public bool ExisteFichierProduits()
     {
       return File.Exists(_cheminFichier);
+    }
+
+    private List<Produit> LireFichierProduits(string chemin)
+    {
+      string json = File.ReadAllText(chemin);
+
+      return JsonSerializer.Deserialize<List<Produit>>(json, _optionsJson) ?? [];
     }
   }
 }

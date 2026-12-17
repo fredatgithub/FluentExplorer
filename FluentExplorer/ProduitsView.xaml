@@ -25,7 +25,7 @@
         Margin="0,0,0,12">
 
       <ui:TextBlock x:Name="txtNombreProduits"
-                  Text="5 produits"
+                  Text="0 produit"
                   FontSize="12"
                   FontWeight="SemiBold"
                   Foreground="#1A3A6E"/>

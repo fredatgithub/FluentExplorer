@@ -11,7 +11,7 @@ namespace FluentExplorer
 {
   public partial class ProduitsView: UserControl
   {
-    private ObservableCollection<Produit> _produits;
+    private ObservableCollection<Produit> _produits = new();
     private readonly ISnackbarService _snackbarService;
     private bool _chargementEnCours = false;
     private readonly ProduitService _produitService = new();
@@ -65,6 +65,7 @@ namespace FluentExplorer
       {
         _snackbarService.Show("Fichier JSON invalide", "Le fichier produits.json est corrompu ou son format est incorrect.");
         System.Diagnostics.Debug.WriteLine(exception.Message);
+        txtNombreProduits.Text = "0 produit";
       }
       catch (Exception exception)
       {
